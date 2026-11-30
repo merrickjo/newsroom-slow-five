@@ -1,0 +1,206 @@
+{
+ "number": 25,
+ "date": "2026-12-01",
+ "weekday": "Tuesday",
+ "mix": "pilgrim",
+ "pilgrimDay": 8,
+ "special": false,
+ "intro": "Day 5 on the ground, Wednesday 23 December: the group comes up from the Arabah to a ridge town that once sat on top of Jerusalem's water supply, bows through a door with three ages cut into its stone, and reads the oracle Matthew deliberately rewrote so that the smallest clan town of Judah would no longer be called least.",
+ "stories": [
+  {
+   "category": "Geography",
+   "kicker": "Ridge and cistern",
+   "headline": "A ridge town that sat on Jerusalem's water",
+   "dek": "Bethlehem has almost no water of its own, yet the aqueducts that fed the Temple ran beneath its streets, and the town's shape still tells pilgrims where to stand.",
+   "body": [
+    "The site guide has already given Bethlehem's height, its distance from Jerusalem and the meaning of its name, and the Shepherd's Field note has walked the eastern slope down to Beit Sahour. This part looks at what neither covers: water, the line of the old road, and the shape of the spur on which the church stands. Those three things explain why a small farming town mattered to kings, and they give the group concrete things to look at between the coach and the grotto.",
+    "The short version is that Bethlehem is a dry town on a wet route. It has no great spring of its own, but it sits between the springs of the southern hills and the city that needed them, and for more than a thousand years Jerusalem's water ran through it.",
+    "## A town of cisterns",
+    "Bethlehem lies just east of the watershed of the central ridge. Rain that falls on the western side of the watershed runs toward the Mediterranean; rain on the eastern side runs down the wadis toward the Dead Sea. The town itself depends on what it can catch. Its houses, like Jerusalem's, were built over cisterns cut into the limestone, and winter rain off the roofs filled them. The one water source the Bible names here is a cistern, not a spring: David's men broke through a Philistine garrison to draw water from the well by Bethlehem's gate, and David poured it out rather than drink what had cost them their lives (2 Sam 23:15-17). A local tradition points to a set of cisterns in the town, known as David's Wells, as that well (location unverified); there is no archaeological evidence for the identification, so call it a tradition if the guide shows it.",
+    "Late December is the heart of the wet season. The Palestinian Meteorological Department figures reproduced on Wikipedia give Bethlehem a mean December maximum of about 17 °C and a mean minimum of about 8 °C, with around 11 rainy days in the month and occasional snow. Roughly 70 per cent of the year's rain, about 700 millimetres, falls between November and January. Expect cold, wet stone on Manger Square, smooth worn steps in the church, and a sharp chill once the sun drops behind the western ridge.",
+    "## Jerusalem's water ran underneath",
+    "Three and a half kilometres south-west of the town lie Solomon's Pools, three great reservoirs fed by springs near Artas and by long channels from the south. The HYDRIA project, drawing on Amihai Mazar's survey, dates the earliest works to around the second century BC, with major Herodian building; Wikipedia's summary adds that the lowest pool was rebuilt under the Mamluk sultan Qaytbay in the 1480s. From the pools, the Lower Aqueduct wound north for about 21.5 kilometres to the Temple Mount, losing only about 30 metres of height on the way, a gradient of roughly 0.14 per cent. On its way it passed beneath Bethlehem in a tunnel. A second, higher channel ran along the western side of the town, parallel to the Hebron road.",
+    "That matters for reading the Christmas story. The Herodian Bethlehem of Matthew 2 was not a remote hamlet: it sat on the infrastructure that kept the Temple's courts washed and Herod's Jerusalem supplied. Joan Taylor, writing for the Biblical Archaeology Society, notes Hasmonean-style bossed stones reused in the walls of the Armenian monastery beside the church and suggests, as a possibility rather than a finding, that they came from a tower guarding the aqueduct. If she is right, the town where Herod's soldiers went looking for a child was a fortified point on the king's water line.",
+    "## The road and the spur",
+    "The ancient road south from Jerusalem to Hebron followed the watershed, because ridges are dry and level and valleys are not. Bethlehem grew a little to the east of that road, on a spur that runs from west to east. The old town is strung along the top of the spur, with Star Street and the market climbing along it, and the church sits at the eastern tip, where the ridge ends and the land drops away in terraces toward the wilderness. This is why the basilica looks like a fortress from the square: its eastern apse is built against the end of the hill, and the cave lies under the highest, most defensible point.",
+    "## What to look for, and where to stand",
+    "First, on the drive in, have the group watch for the moment the coach leaves the watershed road and turns east; that is the edge of the spur.",
+    "Second, stand at the west end of Manger Square with the basilica in front and the Mosque of Omar behind. Point out that the square is the flat top of the spur and that everything beyond the church falls away to the east.",
+    "Third, before bowing at the low door, have everyone look up at the façade. Three doorways can be read in the stone: the outline of the wide sixth-century entrance, a pointed arch from the Crusader period inside it, and the small rectangular opening the group will use (see Part 2).",
+    "Fourth, inside, look down rather than up at first: wooden hatches in the nave floor open onto the fourth-century mosaic pavement, a little below the present floor.",
+    "Fifth, after the grotto, step into the Franciscan cloister of St Catherine's and look east over the terraces. On a clear afternoon the land can be seen dropping toward the desert; that view is the reason this town supplied pasture, grain and water to a capital it could not see."
+   ],
+   "why": "Pilgrims tend to imagine Bethlehem as an isolated village, which flattens Matthew's story into a fairy tale. Seeing that the town sat on Jerusalem's water and the king's road puts Herod's fear and his soldiers' short march back into real geography. For the pastor, the cistern, not the spring, is a fitting image for a town that received what it did not produce.",
+   "questions": [
+    "Where on the coach route does the watershed road give way to the Bethlehem spur, and can the guide point it out live?",
+    "How would you explain, in one sentence on the bus, why a dry town mattered to Jerusalem's kings?",
+    "Does knowing that the Temple's water passed beneath Bethlehem change how you hear the Bread and Water language of John's Gospel later in the trip?"
+   ],
+   "source": {
+    "outlet": "HYDRIA Project (Virtual Museum of Mediterranean Water Heritage)",
+    "title": "Solomon's Pools and relating aqueducts: waterworks",
+    "author": "HYDRIA Project, after A. Mazar",
+    "url": "https://hydriaproject.info/en/case-studies/solomons-pools-and-relating-aqueducts/waterworks",
+    "published": "2022",
+    "readMins": 8
+   }
+  },
+  {
+   "category": "History",
+   "kicker": "Layers in stone",
+   "headline": "Every age left a door in Bethlehem's wall",
+   "dek": "Beyond the familiar story of Constantine and Justinian, recent dating, a seal from Jerusalem and a contested Galilean rival show how much of the Nativity's history is still being read.",
+   "body": [
+    "The site guide already lays out the standard sequence: the second-century witnesses to the cave, Hadrian's grove, Constantine's basilica, Justinian's rebuilding, the Persian sparing of 614, the silver star and the Crimean crisis, and the 2013-2020 restoration with its seventh angel. None of that is repeated here. This part adds what newer work has changed or added, from the Iron Age to the scaffolding.",
+    "The headline finding is that the building is less simple than its reputation. It is not one Justinian church preserved in amber but a palimpsest, with a fourth-century floor, a sixth-century shell probably finished after its patron died, a twelfth-century skin of mosaics paid for jointly by rival Christian empires, and a fifteenth-century roof shipped from the Alps.",
+    "## Bethlehem before the church",
+    "In 2012 the Israel Antiquities Authority announced a small clay bulla found while sifting soil from excavations in the City of David in Jerusalem. As reported by the Biblical Archaeology Society, its three lines of Hebrew name Bethlehem and appear to record a shipment or tax payment sent to the king in a seventh year of a reign, around the eighth or seventh century BC. It is the earliest mention of the town outside the Bible, and it shows Bethlehem as part of the royal fiscal system of Judah long before Micah wrote about it.",
+    "For the first century, the record is thinner. Aviram Oshri, then an IAA archaeologist, argued in Archaeology magazine in 2005 that the IAA's database showed no Herodian-period material from Judean Bethlehem, and proposed instead Bethlehem of Galilee, a village near Nazareth where he excavated a Byzantine church over a cave (Times of Israel, 2014). The IAA's deputy director at the time, Uzi Dahari, said there was no scientific basis for the claim, and other scholars have noted that no ancient source places Jesus' birth there. The Jerusalem Post (2024) reports, second-hand, that excavations near the Nativity church by Joan Taylor and Shimon Gibson from 2016 turned up first-century pottery; that report is unverified. The fair summary: Judean Bethlehem's Herodian layer is poorly published, not proven absent, and the Galilee proposal has no ancient textual support. Taylor's Hasmonean stones (Part 1) point the same way.",
+    "## Not an octagon, and not finished by Justinian",
+    "Older guidebooks describe Constantine's church as a basilica ending in an octagon built over the cave. More recent analysis, summarised on Wikipedia, reconstructs the east end as a broken pentagon instead. Justinian replaced it with the present cross-shaped east end with three apses. Dendrochronology of timbers embedded in the walls gives dates between about 545 and 665, which suggests the sixth-century church was completed after Justinian's death in 565. M. Bernabei and J. Bontadi published the timber study in the Journal of Cultural Heritage in 2012.",
+    "## A Crusader skin, paid for by rivals",
+    "Between 1165 and 1169 the church was redecorated in a joint project of the Latin bishop Ralph, King Amalric of Jerusalem and the Byzantine emperor Manuel I Komnenos. A bilingual Greek and Latin inscription names the mosaicist Ephraim; a second artist, Basil, signed in Latin and Syriac beside an angel on the north wall, and National Geographic (2016) reports that historians suspect he is the Basil who illuminated the Melisende Psalter. The nave walls once carried mosaics of the church councils and of the ancestors of Christ; about a fifth of the original programme survives by one estimate. In 1227 two Armenian monks, Abraham and Arakel, made the carved wooden door that still hangs inside the narthex, inscribed in Armenian and Arabic.",
+    "## Three doors in one",
+    "The low entrance is the youngest of three. The sixth-century doorway was wide and rectangular; in the Crusader period it was reduced to a pointed arch; and after the Ottoman conquest of 1516 that arch was walled up to leave the present opening, about 1.2 metres high (Wikipedia). All three phases can be traced on the façade.",
+    "## A roof from the Alps",
+    "The roof the restorers inherited was essentially fifteenth-century. Burgundy pledged help in 1448; in 1480 England supplied lead, Burgundy timber and Venice the carpenters (Wikipedia; Arab News gives 1480 as the last major repair). Dendrochronology reported by the Washington Post in 2014 dated a larch beam to a tree felled in the eastern Alps between about 1440 and 1460, floated to Venice, shipped to Jaffa and hauled uphill. By 2008 the World Monuments Fund listed the rotting roof as endangered; in 2012 UNESCO inscribed the church directly onto the List of World Heritage in Danger, and removed it in 2019 after the roof and windows were secured. Arab News (2021) reports about 15 million dollars spent, 1,625 square metres of new lead, 42 window frames replaced and about 8 per cent of trusses swapped for old timber brought from Italy.",
+    "## Scars of the modern century",
+    "The roof still carries a repaired hole from a 1967 mortar shell. In April 2002 some fifty armed Palestinians took refuge inside during an Israeli incursion, and the siege lasted about 39 days (National Geographic and the Washington Post; Wikipedia says about a month). Bullet marks were still visible during the restoration."
+   ],
+   "why": "The pilgrim who knows the layers can see the church instead of just queuing through it; three doors in one wall teach more than a guide's anecdote. For the pastor, the evidence is honest: the cave rests on early tradition, the first-century town is real but thinly excavated, and nothing here needs overstating to be meaningful.",
+   "questions": [
+    "How would you answer a pilgrim who has read online that Jesus was born in a different Bethlehem?",
+    "What does it say about the church that rival empires, Byzantine and Latin, paid jointly for the mosaics in 1169?",
+    "Which of the three doorways on the façade best fits the way you want the group to enter this place?"
+   ],
+   "source": {
+    "outlet": "National Geographic",
+    "title": "In Bethlehem's Ancient Church, a Long Unseen Presence Appears",
+    "author": "Anne-Marie O'Connor",
+    "url": "https://www.nationalgeographic.com/history/article/church-of-nativity-bethlehem-restoration-mosaics-angel",
+    "published": "2016-05-27",
+    "readMins": 9
+   }
+  },
+  {
+   "category": "Culture",
+   "kicker": "Kings and citizens",
+   "headline": "A paranoid king, foreign sages, a shrinking flock",
+   "dek": "Matthew's Bethlehem is a client kingdom ruled by fear, visited by Persian-style priests; today's Bethlehem is a Christian town that is no longer mostly Christian, hoping visitors come back.",
+   "body": [
+    "Day 7's edition traced Herod's Idumean descent, and the site guide has covered the shepherds' social standing and the Magi's long journey. This part looks at two other social worlds: the court politics that made a newborn a threat, and the town the group will actually sleep in for three nights over Christmas.",
+    "Matthew 2 is a political story before it is a pastoral one. Its characters are a client king, his scholars, foreign religious experts and a small town on his doorstep. The modern story is political too, and the group should meet it with the same seriousness and the same restraint.",
+    "## The world of the text: a frightened court",
+    "Herod ruled as a Roman client, titled king of Judea by the Senate in 40 BC. His legitimacy depended on Rome and on his own control of rivals. Josephus records that he executed his wife Mariamne, then his sons Alexander and Aristobulus, and finally, in the last days of his life, his son Antipater. The Roman writer Macrobius, centuries later, preserves a joke attributed to Augustus that it was better to be Herod's pig than his son, a pun on the Greek words for pig and son that also mocks a king who would not eat pork. The massacre of Bethlehem's boys is not in Josephus, and historians differ on what that silence means; what Josephus does establish is a king for whom killing a possible rival, even inside his family, was routine policy.",
+    "Into that court walk the magoi. In Herodotus the Magi are a Median priestly class, and by Jesus' time the word covered Persian-style experts in dreams, stars and ritual. They come from the east, the direction of the Parthian empire, Rome's great rival. Foreign dignitaries asking a Roman client where the newborn king of the Jews is to be found was not a pious enquiry; it was a diplomatic incident. That is why all Jerusalem was troubled with Herod (Matt 2:3).",
+    "## Honour, house and the child",
+    "Matthew never mentions a cave, a manger or an inn. The magi enter a house (oikia) and see the child with Mary his mother (2:11); Herod's order covers boys two years old and under, calculated from what the magi told him (2:16). Matthew's visit therefore falls some time after the birth. Within this honour culture, the gesture matters: the magi fall down before a child in an ordinary house, while the king in a palace plots. Matthew repeats the phrase the child and his mother five times in the chapter, keeping the household together as the unit God protects.",
+    "Bethlehem itself was small. Estimates of how many boys under two a village of that size might have had run to a dozen or two; any such number is a guess, and it should be offered as one if a pilgrim asks.",
+    "## The living town: a Christian city, no longer mostly Christian",
+    "Bethlehem has been Palestinian-administered since 21 December 1995 under the Oslo II arrangements. Its Christian share has fallen steeply. The Jerusalem Post and Ynet, reporting a 2024 study by the Jerusalem Center for Security and Foreign Affairs, put Christians at about 86 per cent of Bethlehem and its villages in 1950 and about 10 per cent now. That study blames discrimination and coercion under Palestinian rule; Palestinian Christian leaders more often point to the occupation, the separation barrier, land loss and a tourism economy that collapses with every war. Both accounts describe real pressures, and the group need not adjudicate between them.",
+    "What is not in dispute is the economics. Reuters reported from Bethlehem on 28 November 2026 that hotel occupancy has climbed from 8 per cent last year to between 15 and 20 per cent this season, still well below pre-war levels; the February 2026 war with Iran cancelled bookings again. The municipality plans to light the 16-metre tree in Manger Square on 5 December, after two years without public celebrations (Wisevoter, citing TVP World, 29 November 2026). Bethlehem's Christians keep three Christmases: the Latin one on 25 December, the Greek Orthodox on 7 January and the Armenian on 18-19 January.",
+    "## How to honour them",
+    "Greet with the local Christmas wish, Eid milad majid, and mean it. Spend money in Bethlehem: an olive-wood nativity bought from a family workshop does more for this church than any number of photographs. Ask the guide which shops are family-run, and let the TL politely decline commission stops that are not. Do not call the town Israel or Palestine to make a point; say Bethlehem. Do not photograph the separation wall as a backdrop for jokes or selfies. In church, the Greek Orthodox monks and Franciscan friars are hosts, not attractions: no flash in their faces, no interrupting a liturgy to reach the star. And remember that the group's three nights here are a rare full hotel for someone's family business."
+   ],
+   "why": "Matthew's story is about power that fears a child; the town the group visits lives with the power struggles of today. Pilgrims who understand both will be less naive about the text and more generous to their hosts. For the pastor, the shrinking flock of Bethlehem gives the theology of the least town a living congregation.",
+   "questions": [
+    "How does knowing Herod's record change the way you read the magi's question in Matthew 2:2?",
+    "What would it look like for this group to leave Bethlehem's Christians better off after three nights in their town?",
+    "How will you answer, kindly and without politics, a pilgrim who asks who is to blame for the town's Christian decline?"
+   ],
+   "source": {
+    "outlet": "Reuters, via Al-Monitor",
+    "title": "Bethlehem businesses hopeful tourism will return this Christmas",
+    "author": "Emily Rose",
+    "url": "https://www.al-monitor.com/originals/2026/11/bethlehem-businesses-hopeful-tourism-will-return-christmas",
+    "published": "2026-11-28",
+    "readMins": 4
+   }
+  },
+  {
+   "category": "Theology",
+   "kicker": "Micah in Matthew",
+   "headline": "Matthew edits Micah: Bethlehem is no longer least",
+   "dek": "Matthew 2:6 changes Micah's little clan town into one that is by no means least and stitches in David's coronation, and the edits carry the theology.",
+   "body": [
+    "Hermeneutical lens: Canonical-Intertextual. Passages: Matthew 2:1-12, with Micah 5:1-5a (Hebrew 4:14-5:4) and 2 Samuel 5:1-3.",
+    "Luke 2 and its use of Micah for the shepherd and peace themes are covered in the Born Under Caesar exegesis and the Shepherd's Field note; the Balaam star and the gifts in Day 2 and the Manger's Double Witness sermon. This edition reads the one place the New Testament quotes Micah on Bethlehem, Matthew 2:6, and asks why Matthew changed the wording.",
+    "## What Micah actually said (Micah 5:1-2)",
+    "Micah's oracle begins with humiliation, not hope. The verse before the Bethlehem promise (Hebrew 4:14; English 5:1) pictures Jerusalem under siege: with a rod they strike the judge of Israel on the cheek. The reigning king is slapped by the enemy, a picture of the Assyrian crisis of the late eighth century. Then comes the turn, we'attah, but you: Bethlehem Ephrathah, tsa'ir lihyot be'alpe Yehudah, too small to be among the clans of Judah. An 'elef is literally a thousand, the clan unit that mustered for war (Num 1:16; compare Gideon in Judg 6:15, whose 'elef is the weakest in Manasseh). Micah's point is pointed: God's answer to a humiliated dynasty in Jerusalem is not to repair it in the capital but to start again where David started, in a clan too small to send a full company to the muster.",
+    "The verse ends with the ruler's origins: umotsa'otav miqqedem mime 'olam, his goings out are from of old, from days of antiquity. In Micah's own horizon this most naturally means an ancient line, the Davidic house reaching back to Jesse; Bruce Waltke (A Commentary on Micah) discusses whether it also points beyond lineage. The next verses add the woman in labour (5:3), the ruler who will stand and shepherd in the strength of the LORD and be great to the ends of the earth (5:4), and the line this one shall be peace (5:5a), which the Shepherd's Field note handles.",
+    "## What Matthew wrote (Matthew 2:5-6)",
+    "Matthew's version, spoken by Herod's chief priests and scribes, differs from both the Hebrew and the Septuagint at four points (set out by Bengel and Meyer, and by Newman and Stine's UBS handbook).",
+    "First, Ephrathah becomes land of Judah. That echoes Matthew's Bethlehem of Judea (2:1, 5) and the tribe of the sceptre (Gen 49:10).",
+    "Second, Micah's too small becomes oudamos elachiste, by no means least. Matthew reverses the adjective. R. T. France (NICNT) reads the change as deliberate: what was true of Bethlehem in Micah's day is no longer true now that the ruler has been born there. ",
+    "Third, the clans ('alpe) become rulers (hegemosin). The same consonants can be read as 'allupe, chiefs, as Meyer and Bengel note; Matthew takes that reading and sets up a wordplay: Bethlehem is not least among the hegemones, because out of it comes a hegoumenos, a ruler.",
+    "Fourth, Matthew adds a line Micah does not have: who will shepherd my people Israel. The words come from 2 Samuel 5:2 (also 1 Chr 11:2), where the tribes come to David at Hebron and remind him that the LORD said you shall shepherd my people Israel. That is the moment David becomes king over all twelve tribes. By splicing it into Micah, Matthew identifies the child not merely as a Bethlehemite but as the new David whose coronation reunites the whole people.",
+    "## The canonical line",
+    "Read together, Micah and 2 Samuel give Matthew a shape: a humiliated king in Jerusalem, a fresh start in the least clan, and a shepherd-king acclaimed by all Israel. Matthew then extends the line in two directions. Outward, the first to acclaim the king are Gentiles from the east, the ends of the earth of Micah 5:4. Forward, the title they use, king of the Jews (2:2), does not appear again in Matthew until the Passion, where it is spoken by Pilate, mocked by soldiers and nailed above the cross (27:11, 29, 37). Gentiles name him king at the start and at the end.",
+    "One further echo, offered as a hypothesis: Micah's oracle opens with Israel's judge struck with a rod, and in Matthew's Passion Jesus is slapped (26:67) and struck on the head with a reed (27:30). Matthew does not cite Micah there, but the canonical shape fits: the ruler from Bethlehem becomes the struck judge before he shepherds the nations.",
+    "## The Christological centre",
+    "Matthew's edits make one claim: in Jesus, God has kept his word to David by going back to the beginning. He does not patch the dynasty in Jerusalem; he raises a shepherd from the least clan and makes the least place great by being born in it. The town's greatness is borrowed from him, not his from the town. And Herod's experts locate him correctly in Scripture for a king who wants him dead.",
+    "## From text to practice",
+    "Three practices follow from the indicative. Read the Old Testament as Matthew does, whole: Micah 5:2 needs 5:1's humiliated king. Measure places by what God has put in them: Bethlehem's Christians are a small minority in their own city, and by no means least describes them too, because of who was born among them. Receive the shepherd-king before giving him anything; the magi fall down first and open their treasures second (2:11)."
+   ],
+   "counterpoint": "Raymond Brown (The Birth of the Messiah) and others argue that Matthew 2 is a Christian composition built from Scripture, and that Micah 5 in its own setting promises a Davidic king who will defeat Assyria (5:5-6), not a birthplace for a future Messiah; on that view Matthew's edits create rather than discover the connection. Jewish interpreters have also read motsa'otav as ancient lineage only. Response: the Targum on Micah already reads the ruler from Bethlehem as the Messiah, so the messianic reading is not a Christian invention; and Matthew's edits are visible, signalling that something has happened which Micah did not yet see. The counterpoint rightly warns against using Micah 5:2 alone as a proof text for the incarnation.",
+   "why": "Pilgrims will hear Micah 5:2 quoted often in Bethlehem as a simple prediction. Seeing what Matthew changed lets them hear the gospel in the edits: the least place made great by the King born there. For the pastor, it adds a Matthean strand without repeating the Luke 2 work.",
+   "questions": [
+    "Why does it matter that Micah's Bethlehem promise follows a picture of Israel's king being struck on the cheek?",
+    "What does Matthew gain by adding David's coronation words from 2 Samuel 5:2 to Micah's oracle?",
+    "Where in your church or city is God making a least place great by what he puts there?"
+   ],
+   "source": {
+    "outlet": "Bible Hub (collected commentaries: Meyer, Bengel, Pulpit and others)",
+    "title": "Matthew 2:6 commentaries",
+    "author": "Various",
+    "url": "https://biblehub.com/commentaries/matthew/2-6.htm",
+    "published": "n.d.",
+    "readMins": 12
+   }
+  },
+  {
+   "category": "Field Brief",
+   "kicker": "Grotto logistics",
+   "headline": "One queue, one low door, two days before Christmas",
+   "dek": "The Nativity stop comes after a border and a long drive, so the brief is about protecting time, bodies and the Shepherd's Field service from a single unpredictable queue.",
+   "body": [
+    "Taba, the drive north and the siren protocol are in Day 7's brief; papers and currency in Day 1's. This brief starts when the coach reaches Bethlehem on Wednesday 23 December and ends when it leaves Manger Square for Shepherd's Field.",
+    "The governing fact is the grotto queue. Agenzia Fides reported waits of 45 minutes to two hours in the Advent season of 2019, when the church extended its hours; this year's crowds should be lighter, since hotels are only 15 to 20 per cent full (Reuters, 28 November 2026), but the day before Christmas Eve brings parish groups, scouts and preparations for the Latin Patriarch's entry. Plan for an hour, with a fallback.",
+    "## How the stop runs",
+    "Suggested sequence (confirm with Panorama): coach drop-off below Manger Square; two-minute walk up to the square; façade briefing at the west end (five minutes); bow through the low door; nave and floor hatches (ten minutes); join the grotto queue at the right-hand (south) side of the altar area; descend, pass the star and the Manger altar, exit up the north stairs into St Catherine's; regroup in the Franciscan cloister; three-minute reading; back to the coach. Allow 90 minutes door to door, two hours if the queue is long. Walking is short and almost level, but the grotto stairs are narrow, steep and polished by centuries of feet. Put a strong pilgrim in front of each elderly one on the way down and behind on the way up.",
+    "Hours are not reliably published. Time Out gives winter hours of about 05:30 to 18:00, Sunday mornings closed (23 December is a Wednesday); the grotto pauses for services, and the Christian Information Centre's 2025-26 schedule lists the Franciscans' daily grotto procession at 16:00. Unverified for 2026: ask the guide the evening before. No toilets inside; use the coach stop or a café on the square first.",
+    "## Dress, rules and money",
+    "Shoulders and knees covered; men remove hats inside; head coverings for women are optional. No flash in the nave. In the grotto the line keeps moving: a few seconds at the star, no posing, no touching the lamps, silence. If a liturgy is under way, the group waits or goes round it. Money is shekels. Manger Square hawkers may follow the group to the door; one smiling no thank you and walking on is enough. If the coach stops at a souvenir shop, say plainly that it is a shop and nobody must buy.",
+    "## Counts, safety and papers",
+    "Headcounts at three points: off the coach, at the low door, and in the St Catherine's cloister. The cloister, by the statue of St Jerome, is the regroup point for anyone separated in the one-way flow, because the grotto exit leads there. Name that landmark before entry.",
+    "The UK FCDO's Palestine advice, updated 18 November 2026 and checked on 1 December 2026, does not advise against travel to Bethlehem Governorate. It warns of sudden escalation and of demonstrations around anniversaries and significant events; Christmas week is one. A secondary source (Defcon Level, 30 November 2026) reports that the FCDO added locations of recent violent incidents to its regional risks page; this could not be confirmed on GOV.UK. Recheck both pages on 22 December.",
+    "Guide handover: Israeli citizens have been barred from Area A, including Bethlehem, by the Israeli military since 2000, with only limited pilot exceptions for licensed guides reported in 2010 (Ynet, Jerusalem Post). Ask Panorama now whether the Israel-side guide can enter Bethlehem or whether a Bethlehem-licensed guide meets the group at the checkpoint or the square. If there is a handover, Merrick confirms names and phone numbers in advance and counts the group at the change.",
+    "## Two-minute bus briefing",
+    "Script on the coach before the square: Friends, welcome to Bethlehem. We will walk up to the square, stop together, and then bow through a very small door; tall men, mind your heads. Inside, the line to the birth grotto may be long. Stay with your buddy. The stairs down are steep and slippery; hold the rail and the person in front. In the grotto, keep moving, keep silent, a short prayer at the star, no photos of yourself. When you come out, you will be in a cloister with a statue of St Jerome. That is where we meet. If you are lost, go to Jerome and wait. And remember: Micah called this town too small to count. God made it the place his King was born.",
+    "## Handover, and what goes wrong",
+    "Tesa owns the clock and the counts from coach to cloister. Merrick leads two moments only: the façade briefing and a three-minute reading of Matthew 2:1-12 in the cloister. If the queue passes 70 minutes, Tesa signals and the reading moves to the coach, so Shepherd's Field keeps its daylight. Common failures: the queue eats the afternoon (skip the grotto, read in the cloister, ask Panorama about an early grotto visit on Day 6); a pilgrim faints in the warm grotto (water and a seat at the exit; those with heart or breathing conditions may skip it); a head meets the lintel (warn twice); wet marble after rain.",
+    "## Fun facts",
+    "1. The earliest mention of Bethlehem outside the Bible is a clay bulla found in the City of David and announced by the IAA in 2012 (Biblical Archaeology Society).",
+    "2. Two Scandinavian royal saints, Olaf II of Norway and Canute IV of Denmark, are painted on the nave columns (Wikipedia, Church of the Nativity).",
+    "3. The lead that Edward IV of England sent for the roof was later stripped by the Ottomans for ammunition (Wikipedia).",
+    "4. The seventh angel in the nave mosaics was found in 2016 by a 28-year-old technician, Silvia Starinieri, using a thermographic camera (National Geographic).",
+    "5. UNESCO's committee voted 13 to 6, by secret ballot, to inscribe the church in 2012 (Wikipedia).",
+    "6. The little Ottoman castle at Solomon's Pools, Qal'at al-Burak, was built in 1618 under Sultan Osman II (Wikipedia, Solomon's Pools)."
+   ],
+   "why": "This is the stop where a long queue can wreck the day's service and a separated pilgrim can be lost in a one-way crowd. A fixed regroup point, a clear guide handover and a hard time limit protect both the pilgrims and the worship that follows. For the pastor, it frees him to lead the reading without watching the clock.",
+   "questions": [
+    "Has Panorama confirmed who guides the group inside Bethlehem, and where the handover happens?",
+    "What is the group's exact fallback if the grotto queue passes 70 minutes?",
+    "Which pilgrims should be paired with a stair buddy, and has each pair been told?"
+   ],
+   "source": {
+    "outlet": "GOV.UK (FCDO)",
+    "title": "Palestine travel advice",
+    "author": "Foreign, Commonwealth & Development Office",
+    "url": "https://www.gov.uk/foreign-travel-advice/the-occupied-palestinian-territories",
+    "published": "2026-11-18",
+    "readMins": 10
+   }
+  }
+ ]
+}
