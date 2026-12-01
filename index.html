@@ -140,6 +140,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav button svg{width:20px;height:20px;margin-bottom:2px;stroke:currentColor;fill:none;stroke-width:1.8}
 .nav button[aria-current="page"]{background:var(--chip-bg);color:var(--chip-fg)}
 @media (max-width:380px){.nav button{min-width:64px;padding:4px 8px}}
+
+/* AI read-aloud */
+article{position:relative}
+.tts-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.tts-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom, 0px));z-index:11;display:flex;align-items:center;gap:4px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 8px;max-width:calc(100% - 24px)}
+.tts-bar.hidden{display:none}
+.tts-bar button{min-height:38px;padding:0 10px;border-radius:999px;font-family:var(--cond);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.tts-bar button:active{background:var(--chip-bg);color:var(--chip-fg)}
+.tts-bar .tts-stat{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:0 6px;white-space:nowrap}
+.field-in{width:100%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 12px;font-family:var(--mono);font-size:13px;margin:6px 0 10px;border-radius:0}
+.settings select{border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;min-height:44px;font:inherit;max-width:100%}
 </style>
 
 </head>
@@ -147,6 +158,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div class="wrap" id="app" aria-live="polite">
   <div class="empty">Loading this week's edition…</div>
 </div>
+<div class="tts-bar hidden" id="tts-bar" role="region" aria-label="Read aloud controls"></div>
 
 <nav class="nav" aria-label="Sections">
   <button id="nav-today" data-view="today" aria-current="page">
@@ -160,7 +172,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <script>
 (function(){
   const app = document.getElementById('app');
-  const CACHE_KEY = 'slowfive.editions.v1', READ_KEY = 'slowfive.read.v1', PREF_KEY = 'slowfive.prefs.v1', POS_KEY = 'slowfive.pos.v1';
+  const CACHE_KEY = 'slowfive.editions.v1', READ_KEY = 'slowfive.read.v1', PREF_KEY = 'slowfive.prefs.v1', POS_KEY = 'slowfive.pos.v1', TTS_KEY = 'slowfive.tts.v1';
   const store = {
     get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
     set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -168,6 +180,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   let editions = store.get(CACHE_KEY, []);   // newest first
   let readSet = new Set(store.get(READ_KEY, []));
   let prefs = Object.assign({size:18, tap:true}, store.get(PREF_KEY, {}));
+  let ttsPrefs = Object.assign({ key:'', proxyUrl:'', proxyKey:'', voice:'af_heart', speed:1.0, hl:true, auto:true }, store.get(TTS_KEY, {}));
   let posMap = store.get(POS_KEY, {});   // storyKey -> {b: block index, f: fraction of block, m: minutes left, t: time}
   let teardown = null;                    // cleans up the reader's listeners when the view changes
   let state = {view:'today', ed:null, story:null};
@@ -225,6 +238,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   function setHash(h){ try{ history.replaceState(null,'', h ? '#'+h : location.pathname); }catch(e){} }
 
   function render(){
+    ttsStop();
     if(teardown){ teardown(); teardown = null; }
     app.classList.toggle('story', state.view === 'story');
     setNav();
@@ -292,8 +306,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     const nextLabel = !next ? 'Close the edition →' : next.category==='Recall' ? 'Next: Recall →' : 'Next story →';
     app.innerHTML =
       '<div class="readbar"><div class="readbar-in"><button class="back" id="back-btn">← No. ' + esc(String(ed.number).padStart(3,'0')) + '</button>' +
-        '<span class="left" aria-live="off"><span id="left-note"></span><button id="start-over" hidden>Start over</button></span></div></div>' +
+        '<span class="left" aria-live="off"><button id="listen-btn">Listen</button><span id="left-note"></span><button id="start-over" hidden>Start over</button></span></div></div>' +
       '<article>' +
+        '<svg class="tts-ov" id="tts-ov" aria-hidden="true"></svg>' +
         '<header class="art-head">' +
           '<div class="cat"><span class="tag' + (s.category==='Theology'?' theo':'') + '">' + esc(s.category) + '</span><span>' + (i+1) + ' of ' + stories.length + ' · ' + esc(s.kicker||'') + '</span></div>' +
           '<h1>' + esc(s.headline) + '</h1>' +
@@ -324,7 +339,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     document.getElementById('back-btn').onclick = () => { state = {view:'today', ed:ed.date, story:null}; render(); };
     document.getElementById('prev-btn').onclick = () => { if(i>0) openStory(ed.date, i-1); };
     document.getElementById('next-btn').onclick = () => { if(next) openStory(ed.date, i+1); else { state={view:'close', ed:ed.date, story:null}; render(); } };
+    document.getElementById('listen-btn').onclick = () => ttsToggle(ed, i, s);
     teardown = startReader(key);
+    if(ttsAutoStart){ ttsAutoStart = false; ttsStartStory(ed, i, s, true); }
   }
 
   // ---- Resume exactly: remember the place in each story, page by screenful, count minutes left ----
@@ -517,6 +534,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       '<h3>Page turning</h3>' +
       '<div class="settings"><button data-tap="1" aria-pressed="' + (prefs.tap !== false) + '">Tap screen edges</button><button data-tap="0" aria-pressed="' + (prefs.tap === false) + '">Scroll only</button></div>' +
       '<p class="note">Tap the right edge for the next page, the left edge for the previous one. Arrow keys and Page Up/Down work too.</p>' +
+      '<h3>AI Read-Aloud (Kokoro)</h3>' +
+      '<p>Reads stories and Recall sentence-by-sentence via Kokoro-82M (~$0.99 / 1M characters). Paste your DeepInfra key directly, or point to your Narrowkind Worker URL + passphrase.</p>' +
+      '<div class="settings"><select id="tts-voice">' + TTS_VOICES.map(([id,lbl]) => '<option value="' + id + '"' + (ttsPrefs.voice===id?' selected':'') + '>' + esc(lbl) + '</option>').join('') + '</select></div>' +
+      '<div class="settings" style="margin-top:10px">' + [0.8,1.0,1.2,1.5,1.8].map(sp => '<button data-tsp="' + sp + '" aria-pressed="' + (Math.abs(ttsPrefs.speed-sp)<0.05) + '">' + sp + '×</button>').join('') + '</div>' +
+      '<div class="settings" style="margin-top:10px">' +
+        '<button id="tts-hl" aria-pressed="' + (ttsPrefs.hl!==false) + '">Underline: ' + (ttsPrefs.hl!==false?'On':'Off') + '</button>' +
+        '<button id="tts-auto" aria-pressed="' + (ttsPrefs.auto!==false) + '">Next story: ' + (ttsPrefs.auto!==false?'Auto':'Stop') + '</button>' +
+      '</div>' +
+      '<label class="note" style="display:block;margin-top:14px">DeepInfra API key (stored on this device only)<input class="field-in" id="tts-k" type="password" value="' + esc(ttsPrefs.key||'') + '" placeholder="sk-di-..."></label>' +
+      '<label class="note" style="display:block">Or Worker proxy URL (e.g. https://narrowkind-scripture.merrickjo.workers.dev)<input class="field-in" id="tts-pu" type="url" value="' + esc(ttsPrefs.proxyUrl||'') + '" placeholder="Optional Worker URL"></label>' +
+      '<label class="note" style="display:block">Worker passphrase (STUDY_KEY)<input class="field-in" id="tts-pk" type="password" value="' + esc(ttsPrefs.proxyKey||'') + '" placeholder="Optional passphrase"></label>' +
+      '<div class="settings"><button id="tts-save">Save audio settings</button><button id="tts-clear">Clear audio cache</button></div>' +
+      '<p class="note" id="tts-said"></p>' +
       '<p class="note">Built for e-ink: no animation, high contrast, large tap targets. Your read marks, your place in each story and your settings stay on this device. Add to Home Screen to install.</p>' +
       '</div>';
     app.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => {
@@ -526,6 +556,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     app.querySelectorAll('[data-tap]').forEach(b => b.addEventListener('click', () => {
       prefs.tap = b.dataset.tap === '1'; store.set(PREF_KEY, prefs); renderAbout();
     }));
+    document.getElementById('tts-voice').onchange = e => { ttsPrefs.voice = e.target.value; store.set(TTS_KEY, ttsPrefs); };
+    app.querySelectorAll('[data-tsp]').forEach(b => b.onclick = () => { ttsPrefs.speed = +b.dataset.tsp; store.set(TTS_KEY, ttsPrefs); renderAbout(); });
+    document.getElementById('tts-hl').onclick = () => { ttsPrefs.hl = ttsPrefs.hl===false; store.set(TTS_KEY, ttsPrefs); renderAbout(); };
+    document.getElementById('tts-auto').onclick = () => { ttsPrefs.auto = ttsPrefs.auto===false; store.set(TTS_KEY, ttsPrefs); renderAbout(); };
+    document.getElementById('tts-save').onclick = () => {
+      ttsPrefs.key = document.getElementById('tts-k').value.trim();
+      ttsPrefs.proxyUrl = document.getElementById('tts-pu').value.trim().replace(/\/+$/,'');
+      ttsPrefs.proxyKey = document.getElementById('tts-pk').value.trim();
+      store.set(TTS_KEY, ttsPrefs);
+      document.getElementById('tts-said').textContent = 'Saved.';
+    };
+    document.getElementById('tts-clear').onclick = async () => {
+      await TTS_DB.clear().catch(()=>{});
+      document.getElementById('tts-said').textContent = 'Audio cache cleared.';
+    };
     window.scrollTo(0,0);
   }
 
@@ -534,6 +579,260 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     state = v==='today' ? {view:'today', ed:null, story:null} : {view:v, ed:null, story:null};
     render();
   }));
+
+  // ---- AI Read-Aloud (Kokoro-82M) ----
+  const TTS_VOICES = [
+    ['af_heart', 'Heart · US Female (Warm)'],
+    ['af_bella', 'Bella · US Female (Expressive)'],
+    ['af_nicole', 'Nicole · US Female (Soft)'],
+    ['am_michael', 'Michael · US Male (Calm)'],
+    ['am_fenrir', 'Fenrir · US Male (Deep)'],
+    ['bf_emma', 'Emma · UK Female (Crisp)'],
+    ['bm_george', 'George · UK Male (Warm)'],
+    ['bm_lewis', 'Lewis · UK Male (Clear)'],
+  ];
+  const TTS_DB = (() => {
+    let p = null;
+    const open = () => p ??= new Promise((res, rej) => {
+      const r = indexedDB.open('slowfive-tts', 1);
+      r.onupgradeneeded = () => { if(!r.result.objectStoreNames.contains('audio')) r.result.createObjectStore('audio', {keyPath:'key'}); };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    const tx = async (m, fn) => {
+      const d = await open();
+      return new Promise((res, rej) => {
+        const t = d.transaction('audio', m), req = fn(t.objectStore('audio'));
+        t.oncomplete = () => res(req?.result); t.onerror = () => rej(t.error);
+      });
+    };
+    return { get: k => tx('readonly', s => s.get(k)), put: v => tx('readwrite', s => s.put(v)), clear: () => tx('readwrite', s => s.clear()) };
+  })();
+  const TTS = { audio: new Audio(), inflight: new Map(), url: null, chunks: [], idx: 0, active: false, playing: false, loading: false, reqKey: null, ed: null, storyIdx: 0, story: null };
+  let ttsAutoStart = false;
+  TTS.audio.preload = 'auto';
+  TTS.audio.addEventListener('ended', () => { if(TTS.active){ if(TTS.idx+1 < TTS.chunks.length) ttsPlay(TTS.idx+1); else ttsFinish(); } });
+  TTS.audio.addEventListener('play', () => { TTS.playing = true; ttsUpdateBar(); ttsUpdateMedia(); });
+  TTS.audio.addEventListener('pause', () => { if(!TTS.audio.ended){ TTS.playing = false; ttsUpdateBar(); ttsUpdateMedia(); } });
+  TTS.audio.addEventListener('error', () => { if(TTS.active){ TTS.playing = false; ttsUpdateBar('Audio failed'); } });
+
+  function ttsExtract(art){
+    const chunks = [];
+    const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('en', {granularity:'sentence'}) : null;
+    const els = [...art.querySelectorAll('.art-head h1, .art-head .dek, .body h2.sub, .body p, .box h4, .box p, .box li')];
+    for(const el of els){
+      const slices = [];
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for(let n = w.nextNode(); n; n = w.nextNode()) if(n.nodeValue) slices.push({node:n, text:n.nodeValue});
+      if(!slices.length) continue;
+      const str = slices.map(s => s.text).join('');
+      const parts = seg ? [...seg.segment(str)] : [{index:0, segment:str}];
+      let si = -1, sum = 0;
+      for(const {index, segment} of parts){
+        const lead = segment.match(/^\s*/)[0].length, trail = segment.match(/\s*$/)[0].length;
+        const ts = index + lead, te = index + segment.length - trail;
+        if(te <= ts) continue;
+        const text = segment.slice(lead, segment.length - trail).replace(/\s+/g,' ').trim();
+        if(!text) continue;
+        while(sum <= ts) sum += slices[++si].text.length;
+        const sIdx = si, sOff = ts - (sum - slices[sIdx].text.length);
+        const end = te - 1;
+        if(end < str.length) while(sum <= end) sum += slices[++si].text.length;
+        const eIdx = si, eOff = end - (sum - slices[eIdx].text.length) + 1;
+        const range = document.createRange();
+        range.setStart(slices[sIdx].node, sOff); range.setEnd(slices[eIdx].node, eOff);
+        if(text.length <= 320) chunks.push({index:chunks.length, text, range});
+        else {
+          let pos = 0;
+          while(pos < text.length){
+            let cut = Math.min(text.length, pos + 320);
+            if(cut < text.length){ const sp = text.lastIndexOf(' ', cut); if(sp > pos + 120) cut = sp; }
+            chunks.push({index:chunks.length, text:text.slice(pos, cut).trim(), range});
+            pos = cut;
+          }
+        }
+      }
+    }
+    return chunks;
+  }
+
+  function ttsB64ToBlob(b64, mime='audio/mpeg'){
+    const clean = b64.includes('base64,') ? b64.slice(b64.indexOf('base64,') + 7) : b64;
+    const bin = atob(clean), bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], {type:mime});
+  }
+
+  async function ttsFetch(keyId, voice, chunk){
+    const key = 'nr:s2:' + keyId + ':' + voice + ':' + chunk.index;
+    const hit = await TTS_DB.get(key).catch(()=>null);
+    if(hit?.blob) return hit;
+    if(TTS.inflight.has(key)) return TTS.inflight.get(key);
+    const p = (async () => {
+      if(!ttsPrefs.key && !ttsPrefs.proxyUrl) throw new Error('Add DeepInfra key or Worker URL in About');
+      let blob;
+      if(ttsPrefs.proxyUrl){
+        const h = {'Content-Type':'application/json'};
+        if(ttsPrefs.proxyKey) h['X-App-Key'] = ttsPrefs.proxyKey;
+        if(ttsPrefs.key) h['X-Tts-Key'] = ttsPrefs.key;
+        const res = await fetch(ttsPrefs.proxyUrl + '/tts/speak', {method:'POST', headers:h, body:JSON.stringify({text:chunk.text, voice, timestamps:false})});
+        const d = await res.json().catch(()=>null);
+        if(!res.ok) throw new Error(d?.error || ('TTS error ' + res.status));
+        blob = ttsB64ToBlob(d.audioBase64, d.mime || 'audio/mpeg');
+      } else {
+        const res = await fetch('https://api.deepinfra.com/v1/inference/hexgrad/Kokoro-82M', {
+          method:'POST',
+          headers:{'Authorization':'Bearer ' + ttsPrefs.key, 'Content-Type':'application/json'},
+          body:JSON.stringify({text:chunk.text, preset_voice:[voice], output_format:'mp3', speed:1.0, return_timestamps:false}),
+        });
+        const d = await res.json().catch(()=>null);
+        if(!res.ok) throw new Error(d?.detail?.error || d?.detail || ('DeepInfra error ' + res.status));
+        if(!d?.audio) throw new Error('No audio returned');
+        blob = ttsB64ToBlob(d.audio, 'audio/mpeg');
+      }
+      const entry = {key, blob, t:Date.now()};
+      await TTS_DB.put(entry).catch(()=>{});
+      return entry;
+    })().finally(() => TTS.inflight.delete(key));
+    TTS.inflight.set(key, p);
+    return p;
+  }
+
+  function ttsHighlight(ch){
+    const ov = document.getElementById('tts-ov'), art = app.querySelector('article');
+    if(!ov || !art) return;
+    ov.innerHTML = '';
+    if(!TTS.active || ttsPrefs.hl===false || !ch?.range) return;
+    const ar = art.getBoundingClientRect(), color = getComputedStyle(document.body).color || '#111110';
+    const rects = [...ch.range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+    for(const r of rects){
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      el.setAttribute('x', r.left - ar.left);
+      el.setAttribute('y', r.bottom - ar.top - 2);
+      el.setAttribute('width', r.width);
+      el.setAttribute('height', '2.5');
+      el.setAttribute('fill', color);
+      ov.appendChild(el);
+    }
+    if(rects.length){
+      const bar = app.querySelector('.readbar'), navEl = document.querySelector('.nav');
+      const topLim = (bar ? bar.getBoundingClientRect().bottom : 48) + 12;
+      const botLim = (navEl ? navEl.getBoundingClientRect().top : window.innerHeight) - 70;
+      const r0 = rects[0];
+      if(r0.top < topLim || r0.bottom > botLim){
+        window.scrollTo(0, Math.max(0, window.scrollY + r0.top - topLim - 20));
+      }
+    }
+  }
+
+  async function ttsPlay(index){
+    const art = app.querySelector('article');
+    if(!art || !TTS.chunks[index]) return;
+    const keyId = storyKey(TTS.ed, TTS.storyIdx), voice = ttsPrefs.voice || 'af_heart';
+    TTS.idx = index; TTS.loading = true;
+    const rk = keyId + ':' + voice + ':' + index; TTS.reqKey = rk;
+    ttsUpdateBar(); ttsHighlight(TTS.chunks[index]);
+    let entry;
+    try{ entry = await ttsFetch(keyId, voice, TTS.chunks[index]); }
+    catch(e){
+      if(TTS.reqKey !== rk) return;
+      TTS.loading = false; TTS.playing = false; ttsUpdateBar(e.message || 'TTS failed');
+      return;
+    }
+    if(!TTS.active || TTS.reqKey !== rk || !art.isConnected) return;
+    if(TTS.url) URL.revokeObjectURL(TTS.url);
+    TTS.url = URL.createObjectURL(entry.blob);
+    TTS.audio.src = TTS.url;
+    TTS.audio.defaultPlaybackRate = ttsPrefs.speed || 1.0;
+    TTS.audio.playbackRate = ttsPrefs.speed || 1.0;
+    TTS.loading = false;
+    try{ await TTS.audio.play(); }catch{ TTS.playing = false; ttsUpdateBar('Tap Play'); return; }
+    ttsHighlight(TTS.chunks[index]); ttsUpdateBar(); ttsUpdateMedia();
+    for(let k=1; k<=3; k++){ const nx = TTS.chunks[index+k]; if(nx) ttsFetch(keyId, voice, nx).catch(()=>{}); }
+  }
+
+  function ttsStartStory(ed, i, s, fromTop){
+    const art = app.querySelector('article'); if(!art) return;
+    TTS.ed = ed; TTS.storyIdx = i; TTS.story = s;
+    TTS.chunks = ttsExtract(art);
+    if(!TTS.chunks.length) return;
+    let start = 0;
+    if(!fromTop){
+      const bar = app.querySelector('.readbar');
+      const top = (bar ? bar.getBoundingClientRect().bottom : 48) + 2;
+      const found = TTS.chunks.findIndex(c => [...c.range.getClientRects()].some(r => r.bottom > top));
+      if(found >= 0) start = found;
+    }
+    TTS.active = true;
+    ttsPlay(start);
+  }
+
+  function ttsToggle(ed, i, s){
+    if(!TTS.active) return ttsStartStory(ed, i, s, false);
+    if(TTS.playing) TTS.audio.pause();
+    else { TTS.audio.playbackRate = ttsPrefs.speed || 1.0; TTS.audio.play().catch(()=>{}); }
+  }
+
+  function ttsFinish(){
+    if(ttsPrefs.auto !== false && TTS.ed){
+      const stories = editionStories(TTS.ed);
+      if(TTS.storyIdx + 1 < stories.length){
+        markRead(storyKey(TTS.ed, TTS.storyIdx));
+        savePos(storyKey(TTS.ed, TTS.storyIdx), null);
+        ttsAutoStart = true;
+        openStory(TTS.ed.date, TTS.storyIdx + 1);
+        return;
+      }
+    }
+    ttsStop();
+  }
+
+  function ttsStop(){
+    TTS.active = false; TTS.playing = false; TTS.loading = false; TTS.reqKey = null;
+    try{ TTS.audio.pause(); TTS.audio.removeAttribute('src'); TTS.audio.load(); }catch(e){}
+    if(TTS.url){ URL.revokeObjectURL(TTS.url); TTS.url = null; }
+    const ov = document.getElementById('tts-ov'); if(ov) ov.innerHTML = '';
+    ttsUpdateBar();
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState = 'none'; }catch(e){} }
+  }
+
+  function ttsUpdateBar(errMsg){
+    const bar = document.getElementById('tts-bar'), lb = document.getElementById('listen-btn');
+    if(lb) lb.textContent = TTS.active ? (TTS.playing ? 'Pause' : 'Resume') : 'Listen';
+    if(!bar) return;
+    if(!TTS.active && !errMsg){ bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+    bar.classList.remove('hidden');
+    const sp = (ttsPrefs.speed || 1.0).toFixed(1).replace(/\.0$/,'');
+    const st = errMsg ? errMsg : (TTS.loading ? 'Loading…' : (TTS.idx+1) + '/' + Math.max(1, TTS.chunks.length));
+    bar.innerHTML = '<button id="tb-prev" aria-label="Previous">‹</button><button id="tb-play">' + (TTS.playing?'Pause':'Play') + '</button><button id="tb-next" aria-label="Next">›</button>' +
+      '<span class="tts-stat">' + esc(st) + '</span><button id="tb-sp">' + sp + '×</button><button id="tb-stop" aria-label="Stop">✕</button>';
+    document.getElementById('tb-prev').onclick = () => { if(TTS.idx>0) ttsPlay(TTS.idx-1); };
+    document.getElementById('tb-play').onclick = () => ttsToggle(TTS.ed, TTS.storyIdx, TTS.story);
+    document.getElementById('tb-next').onclick = () => { if(TTS.idx+1<TTS.chunks.length) ttsPlay(TTS.idx+1); else ttsFinish(); };
+    document.getElementById('tb-sp').onclick = () => {
+      const speeds = [0.8, 1.0, 1.2, 1.5, 1.8];
+      const nxt = speeds[(speeds.findIndex(x => Math.abs(x-(ttsPrefs.speed||1))<0.05) + 1) % speeds.length];
+      ttsPrefs.speed = nxt; store.set(TTS_KEY, ttsPrefs);
+      TTS.audio.defaultPlaybackRate = nxt; TTS.audio.playbackRate = nxt; ttsUpdateBar();
+    };
+    document.getElementById('tb-stop').onclick = ttsStop;
+  }
+
+  function ttsUpdateMedia(){
+    if(!('mediaSession' in navigator) || !TTS.active) return;
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: TTS.story?.headline || 'Newsroom',
+        artist: TTS.story?.source?.outlet || 'Newsroom Slow Five',
+        album: TTS.ed ? ('No. ' + String(TTS.ed.number).padStart(3,'0')) : 'Newsroom',
+      });
+      navigator.mediaSession.playbackState = TTS.playing ? 'playing' : 'paused';
+      navigator.mediaSession.setActionHandler('play', () => ttsToggle(TTS.ed, TTS.storyIdx, TTS.story));
+      navigator.mediaSession.setActionHandler('pause', () => ttsToggle(TTS.ed, TTS.storyIdx, TTS.story));
+      navigator.mediaSession.setActionHandler('previoustrack', () => { if(TTS.idx>0) ttsPlay(TTS.idx-1); });
+      navigator.mediaSession.setActionHandler('nexttrack', () => { if(TTS.idx+1<TTS.chunks.length) ttsPlay(TTS.idx+1); else ttsFinish(); });
+      navigator.mediaSession.setActionHandler('stop', ttsStop);
+    }catch(e){}
+  }
 
   // Deep links: #archive, #about, #e2026-09-28, #e2026-09-28_3
   function applyHash(){
@@ -563,7 +862,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 })();
 </script>
 <script>
-if('serviceWorker' in navigator){ window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+if('serviceWorker' in navigator){
+  const hadCtrl = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if(hadCtrl && !document.getElementById('app')?.classList.contains('story')) location.reload(); });
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(()=>{}));
+}
 </script>
 </body>
 </html>
